@@ -90,6 +90,14 @@
     .ov button{all:unset;cursor:pointer;font:600 12px/1 Inter,system-ui,sans-serif;color:#cfeec5;opacity:.75;
       border-bottom:1px dashed rgba(200,255,190,.45);padding-bottom:2px}
     .ov button:hover{opacity:1;color:#fff}
+    .ov .ft button{margin-left:auto}
+    /* medium posts: tighter card, the button stays on the footer row */
+    .ov.mid{gap:6px;padding:10px 16px}
+    .ov.mid .av{width:34px;height:34px}
+    .ov.mid .nm{font-size:14px}.ov.mid .hn{font-size:12px}
+    .ov.mid .lie{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .ov.mid .ft span:not(.tag),.ov.mid .runes{display:none}
+    .ov.mid .ft{flex-wrap:nowrap}
     /* short posts: one tidy row */
     .ov.small{flex-direction:row;align-items:center;gap:12px;padding:8px 14px}
     .ov.small .hd .who,.ov.small .runes,.ov.small .ft .tag{display:none}
@@ -338,6 +346,7 @@
   let shieldOn = true;
   const blocked = new Map(); // element -> {ov, text}
   let seenText = new WeakMap();
+  let lieDeck = [];
 
   const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
   const BADGE = '<svg viewBox="0 0 24 24"><path d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.3 13 2.1 9.8l3-1.7.9-3.3 3.4.4z" fill="#3fbf3a"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -361,7 +370,8 @@
   function makeOverlay(el) {
     const ov = document.createElement("div");
     ov.className = "ov";
-    const lie = pick(D.LIES).replace(/^Spoiler:\s*/, "");
+    if (!lieDeck.length) lieDeck = D.LIES.slice().sort(() => Math.random() - .5); // shuffled deck: no repeats until all are used
+    const lie = lieDeck.pop().replace(/^Spoiler:\s*/, "");
     stolenNo = (shown || 0) + 1;
     ov.innerHTML = `
       <div class="smk"></div>
@@ -385,7 +395,8 @@
   function block(el, text) {
     if (blocked.has(el)) return;
     const ov = makeOverlay(el);
-    blocked.set(el, { ov, text });
+    const entry = { ov, text }; blocked.set(el, entry);
+    setTimeout(() => { entry.h = 0; }, 1200); // re-fit once the lie has decoded and fonts are in
     el.dataset.ddxBlocked = "1";
     positionOverlays(); startTracking();
     reportBlocked();
@@ -435,7 +446,15 @@
       b.ov.style.display = vis ? "flex" : "none";
       if (!vis) continue;
       Object.assign(b.ov.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
-      b.ov.classList.toggle("small", r.height < 118);
+      // pick the roomiest layout that fits the post: full, mid, then one row
+      if (b.h !== Math.round(r.height) || b.w !== Math.round(r.width)) {
+        b.h = Math.round(r.height); b.w = Math.round(r.width);
+        b.ov.classList.remove("small", "mid");
+        const fits = () => { const o = b.ov.getBoundingClientRect(), a = b.ov.querySelector(".hd").getBoundingClientRect(), z = b.ov.querySelector(".ft").getBoundingClientRect();
+          return a.top >= o.top + 6 && z.bottom <= o.bottom - 6; };
+        if (r.height < 118) b.ov.classList.add("small");
+        else if (!fits()) { b.ov.classList.add("mid"); if (!fits()) { b.ov.classList.remove("mid"); b.ov.classList.add("small"); } }
+      }
     }
   }
   function startTracking() {
