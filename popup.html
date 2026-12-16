@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{width:320px;background:#070d07;color:#e7f7df;font:14px/1.4 Inter,system-ui,-apple-system,sans-serif}
+  .hero{position:relative;height:150px;overflow:hidden;background:radial-gradient(circle at 70% 30%,#1c4a20,#070d07 70%)}
+  .hero img{position:absolute;right:-10px;top:-6px;height:300px}
+  .hero .t{position:absolute;left:16px;bottom:14px}
+  h1{font-size:22px;font-weight:900;letter-spacing:-.02em}
+  h1 span{color:#7dff5a}
+  .count{font-size:40px;font-weight:900;line-height:1;color:#9dff7a;text-shadow:0 0 18px rgba(110,255,90,.4)}
+  .lbl{font-size:12px;color:#9cb894}
+  .sec{padding:12px 16px;border-top:1px solid #142414}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0}
+  .row small{display:block;color:#7f9a78;font-size:11px}
+  .sw{position:relative;width:38px;height:22px;flex:none}
+  .sw input{opacity:0;width:0;height:0}
+  .sw i{position:absolute;inset:0;border-radius:99px;background:#24302a;transition:.2s;cursor:pointer}
+  .sw i:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#cfd8cb;transition:.2s}
+  .sw input:checked+i{background:#2f9b3a}
+  .sw input:checked+i:before{transform:translateX(16px);background:#fff}
+  button{width:100%;margin-top:8px;padding:10px;border:1px solid #2c5a2e;border-radius:10px;background:#0e1d0f;color:#d9f5cf;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+  button:hover{background:#15301a}
+  .foot{padding:10px 16px 14px;color:#62785c;font-size:11px}
+</style></head>
+<body>
+  <div class="hero">
+    <img src="assets/loki-lean.webp" alt="">
+    <div class="t">
+      <h1>DOOMSDAY<span>.exe</span></h1>
+      <div class="count" id="today">0</div>
+      <div class="lbl">spoilers stolen today · <span id="total">0</span> all time</div>
+      <div class="lbl" id="worldrow" style="display:none;color:#e2c46a;font-weight:700"><span id="world">0</span> stolen worldwide</div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="row"><div>Spoiler shield<small>Swaps Doomsday spoilers for lies</small></div><label class="sw"><input type="checkbox" id="shield"><i></i></label></div>
+    <div class="row"><div>Show the god<small>He lives at the bottom of your screen</small></div><label class="sw"><input type="checkbox" id="loki"><i></i></label></div>
+    <div class="row"><div>Dagger cursor<small>Sit still and the illusions appear</small></div><label class="sw"><input type="checkbox" id="cursor"><i></i></label></div>
+    <div class="row"><div>Spoiler counter<small>The live count next to the god</small></div><label class="sw"><input type="checkbox" id="counter"><i></i></label></div>
+  </div>
+  <div class="sec">
+    <button id="seen">I've seen Doomsday. Release my feed.</button>
+    <button id="mischief">Mischief: shuffle my tabs</button>
+  </div>
+  <div class="foot">Fan-made by Cross Elastic. Not affiliated with Marvel or Disney. Everything runs on your computer. The only thing sent anywhere is an anonymous +1 to the worldwide counter, nothing about you or your feed.</div>
+  <script src="popup.js"></script>
+</body></html>

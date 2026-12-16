@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "DOOMSDAY.exe",
+  "short_name": "DOOMSDAY.exe",
+  "version": "0.1.0",
+  "description": "A trickster god lives in your browser. He steals Doomsday spoilers from your feed and leaves lies in their place.",
+  "icons": { "16": "assets/icon16.png", "48": "assets/icon48.png", "128": "assets/icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "DOOMSDAY.exe" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["spoilers.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["assets/*"], "matches": ["<all_urls>"] }
+  ]
+}
