@@ -337,7 +337,7 @@
   const siteSel = DEMO ? ".post" : (SITE_SELECTORS.find(([re]) => re.test(host_)) || [null, "article, [role='article']"])[1];
   let shieldOn = true;
   const blocked = new Map(); // element -> {ov, text}
-  const seenText = new WeakMap();
+  let seenText = new WeakMap();
 
   const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
   const BADGE = '<svg viewBox="0 0 24 24"><path d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.3 13 2.1 9.8l3-1.7.9-3.3 3.4.4z" fill="#3fbf3a"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -537,7 +537,7 @@
   // ---------- apply settings ----------
   function apply(s) {
     shieldOn = s.shield && !s.seen;
-    if (!shieldOn) for (const el of [...blocked.keys()]) unblock(el); else queueScan();
+    if (!shieldOn) { for (const el of [...blocked.keys()]) unblock(el); seenText = new WeakMap(); } else queueScan();
     if (s.loki) showLoki(); else hideLoki();
     counterOn = s.counter !== false; hud.classList.toggle("on", counterOn); placeHud();
     setCursor(!!s.cursor);

@@ -2,7 +2,7 @@
 // and adds anonymous +1s to the worldwide counter.
 
 // Set after the demo site is deployed, e.g. "https://doomsday-exe.vercel.app/api/count". Empty = worldwide counter off.
-const WORLD_API = "";
+const WORLD_API = "https://crosselastic.com/doomsday/api/count";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
