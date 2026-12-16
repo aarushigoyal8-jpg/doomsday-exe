@@ -238,7 +238,7 @@
   function showLoki() {
     if (lokiOn) return; lokiOn = true;
     lokiEl.style.display = "block";
-    baseH = Math.round(Math.min(300, Math.max(190, innerHeight * .32)));
+    baseH = innerWidth < 700 ? Math.round(Math.max(120, innerHeight * .17)) : Math.round(Math.min(300, Math.max(190, innerHeight * .32)));
     setPose("lean");
     if (lokiX === null) placeLoki(innerWidth - baseH * .55 - 24);
     requestAnimationFrame(() => {
